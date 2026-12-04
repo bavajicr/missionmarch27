@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Light - Reflection and Refraction | Mission March 2027</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f7f9;
+            color: #333;
+            margin: 0;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: #ffffff;
+            padding: 30px 40px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+        }
+        header {
+            text-align: center;
+            border-bottom: 3px solid #1a5276;
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+        .mission-badge {
+            display: inline-block;
+            background-color: #1a5276;
+            color: #ffffff;
+            padding: 5px 16px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            letter-spacing: 0.5px;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+        h1 {
+            color: #1a5276;
+            margin: 8px 0;
+            font-size: 2rem;
+            text-transform: uppercase;
+        }
+        h2.sub-main {
+            color: #2c3e50;
+            margin: 5px 0 12px 0;
+            font-size: 1.3rem;
+            font-weight: 600;
+        }
+        .credits {
+            font-size: 0.95rem;
+            font-weight: bold;
+            color: #555;
+            background-color: #eaf2f8;
+            padding: 8px 15px;
+            border-radius: 6px;
+            display: inline-block;
+            margin-top: 5px;
+        }
+        .section-header {
+            background: linear-gradient(90deg, #1a5276, #2980b9);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 8px;
+            margin-top: 35px;
+            margin-bottom: 20px;
+            font-size: 1.25rem;
+            letter-spacing: 0.5px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .section-header.shining {
+            background: linear-gradient(90deg, #117a65, #16a085);
+        }
+        .question-card {
+            background-color: #fafafa;
+            border: 1px solid #e1e8ed;
+            border-left: 5px solid #d32f2f;
+            border-radius: 8px;
+            padding: 18px 22px;
+            margin-bottom: 18px;
+            transition: box-shadow 0.2s ease;
+        }
+        .question-card:hover {
+            box-shadow: 0 3px 10px rgba(0,0,0,0.06);
+        }
+        .question-text {
+            color: #d32f2f; /* Red for Questions */
+            font-weight: 600;
+            font-size: 1.08rem;
+            margin-bottom: 12px;
+        }
+        .options-list {
+            list-style-type: none;
+            padding-left: 20px;
+            margin: 8px 0 0 0;
+            color: #d32f2f;
+            font-weight: 500;
+        }
+        .options-list li {
+            margin-bottom: 4px;
+        }
+        .options-inline {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            padding-left: 20px;
+            margin-top: 8px;
+            color: #d32f2f;
+            font-weight: 500;
+        }
+        .btn-answer {
+            background-color: #1565c0;
+            color: #ffffff;
+            border: none;
+            padding: 8px 18px;
+            font-size: 0.92rem;
+            font-weight: 600;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background-color 0.2s ease, transform 0.1s ease;
+        }
+        .btn-answer:hover {
+            background-color: #0d47a1;
+        }
+        .btn-answer:active {
+            transform: scale(0.98);
+        }
+        .answer-box {
+            display: none;
+            margin-top: 14px;
+            padding: 12px 16px;
+            background-color: #e3f2fd;
+            border-left: 4px solid #1565c0;
+            border-radius: 6px;
+            color: #0d47a1; /* Blue for Answers */
+            font-weight: 600;
+            font-size: 1.02rem;
+        }
+        .controls-bar {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+        .btn-global {
+            background-color: #455a64;
+            color: white;
+            border: none;
+            padding: 7px 14px;
+            border-radius: 5px;
+            font-size: 0.85rem;
+            cursor: pointer;
+        }
+        .btn-global:hover {
+            background-color: #263238;
+        }
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 15px;
+            border-top: 1px solid #ddd;
+            color: #666;
+            font-size: 0.9rem;
+        }
+        @media (max-width: 600px) {
+            .container {
+                padding: 20px 15px;
+            }
+            h1 {
+                font-size: 1.5rem;
+            }
+            .options-inline {
+                flex-direction: column;
+                gap: 5px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <div class="mission-badge">Mission March 2027 &bull; Class 10 (SSC) &bull; Andhra Pradesh</div>
+        <h1>LIGHT - REFLECTION AND REFRACTION</h1>
+        <h2 class="sub-main">1 MARK QUESTIONS</h2>
+        <div class="credits">Prepared by: C.RASOOL BAVAJI, S.A.(P.S), ZPHS, MADANAPALLE</div>
+    </header>
+
+    <div class="controls-bar">
+        <button class="btn-global" onclick="toggleAll(true)">Show All Answers</button>
+        <button class="btn-global" onclick="toggleAll(false)">Hide All Answers</button>
+    </div>
+
+    <!-- SECTION 1: RISING STARS -->
+    <h3 class="section-header">RISING STARS</h3>
+
+    <!-- Q1 -->
+    <div class="question-card">
+        <div class="question-text">
+            1. Pavan: A concave mirror can form both real and virtual images.<br>
+            &nbsp;&nbsp;&nbsp;&nbsp;Naveen: A concave mirror can form only real images.<br>
+            &nbsp;&nbsp;&nbsp;&nbsp;Whose opinion is correct?
+        </div>
+        <button class="btn-answer" onclick="toggleAnswer('ans1', this)">Show Answer</button>
+        <div id="ans1" class="answer-box">
+            Answer: Pavan's opinion is correct. (A concave mirror forms a virtual image when the object is placed between the pole P and focus F, and real images for all other positions beyond F.)
+        </div>
+    </div>
+
+    <!-- Q2 -->
+    <div class="question-card">
+        <div class="question-text">
+            2. Ravi: A convex lens has positive focal length.<br>
+            &nbsp;&nbsp;&nbsp;&nbsp;Kiran: A convex lens has negative focal length.<br>
+            &nbsp;&nbsp;&nbsp;&nbsp;Whose opinion is correct?
+        </div>
+        <button class="btn-answer" onclick="toggleAnswer('ans2', this)">Show Answer</button>
+        <div id="ans2" class="answer-box">
+            Answer: Ravi's opinion is correct. (According to sign convention, a convex lens has a positive focal length.)
+        </div>
+    </div>
+
+    <!-- Q3 -->
+    <div class="question-card">
+        <div class="question-text">
+            3. A student has the misconception that a concave lens always converges light rays. What question would help the student reconsider this idea?
+        </div>
+        <button class="btn-answer" onclick="toggleAnswer('ans3', this)">Show Answer</button>
+        <div id="ans3" class="answer-box">
+            Answer: "What happens to parallel rays of light after passing through a concave lens—do they meet at a point or spread apart?" (or "Why is a concave lens called a diverging lens?")
+        </div>
+    </div>
+
+    <!-- Q4 -->
+    <div class="question-card">
+        <div class="question-text">
+            4. Keerti: Concave mirror should be used as rearview mirror<br>
+            &nbsp;&nbsp;&nbsp;&nbsp;Vasu: Convex mirror should be used as rearview mirror<br>
+            &nbsp;&nbsp;&nbsp;&nbsp;Whose statement is correct?
+        </div>
+        <button class="btn-answer" onclick="toggleAnswer('ans4', this)">Show Answer</button>
+        <div id="ans4" class="answer-box">
+            Answer: Vasu's statement is correct. (A convex mirror always forms an erect, diminished image and provides a wider field of view.)
+        </div>
+    </div>
+
+    <!-- Q5 -->
+    <div class="question-card">
+        <div class="question-text">
+            5. I am a point on a lens. When a light ray passes through me it will not deviate. Who am I?
+        </div>
+        <button class="btn-answer" onclick="toggleAnswer('ans5', this)">Show Answer</button>
+        <div id="ans5" class="answer-box">
+            Answer: Optic centre (O).
+        </div>
+    </div>
+
+    <!-- Q6 -->
+    <div class="question-card">
+        <div class="question-text">
+            6. Find the radius of curvature of a Convex mirror whose focal length is 16 cm.
+        </div>
+        <button class="btn-answer" onclick="toggleAnswer('ans6', this)">Show Answer</button>
+        <div id="ans6" class="answer-box">
+            Answer: Given focal length (f) = +16 cm.<br>
+            Radius of curvature (R) = 2f = 2 &times; 16 cm = +32 cm.
+        </div>
+    </div>
+
+    <!-- Q7 -->
+    <div class="question-card">
+        <div class="question-text">
+            7. Find the power of a Convex lens having a focal length of 50 cm.
+        </div>
+        <button class="btn-answer" onclick="toggleAnswer('ans7', this)">Show Answer</button>
+        <div id="ans7" class="answer-box">
+            Answer: Given focal length (f) = +50 cm.<br>
+            Power (P) = 100 / f (in cm) = 100 / 50 = +2 D (Dioptres).
+        </div>
+    </div>
+
+    <!-- SECTION 2: SHINING STARS -->
+    <h3 class="section-header shining">SHINING STARS</h3>
+
+    <!-- Q8 (1 in second sheet) -->
+    <div class="question-card">
+        <div class="question-text">
+            1. Srinu has the misconception that a virtual image can be obtained on a screen. What question would help the student identify the condition required for an image to be obtained on a screen?
+        </div>
+        <button class="btn-answer" onclick="toggleAnswer('ans8', this)">Show Answer</button>
+        <div id="ans8" class="answer-box">
+            Answer: "Do light rays actually meet at the image position in a virtual image to form it on a screen?" (or "Can you catch your reflection seen in a plane mirror onto a white screen placed behind the mirror?")
+        </div>
+    </div>
+
+    <!-- Q9 (2 in second sheet) -->
+    <div class="question-card">
+        <div class="question-text">
+            2. A group is choosing a mirror for shaving purpose. Some members suggest a plane mirror, while others suggest a concave mirror. Which image property should they consider?
+            <ul class="options-list">
+                <li>A) The ability to form a diminished image</li>
+                <li>B) The ability to form a magnified and erect image</li>
+                <li>C) The ability to form a real and inverted image</li>
+                <li>D) The ability to provide a wider field of view</li>
+            </ul>
+        </div>
+        <button class="btn-answer" onclick="toggleAnswer('ans9', this)">Show Answer</button>
+        <div id="ans9" class="answer-box">
+            Answer: B) The ability to form a magnified and erect image.
+        </div>
+    </div>
+
+    <!-- Q10 (3 in second sheet) -->
+    <div class="question-card">
+        <div class="question-text">
+            3. Srinu said "power of my spectacles is 80cm". Ask him a question to correct his misconception.
+        </div>
+        <button class="btn-answer" onclick="toggleAnswer('ans10', this)">Show Answer</button>
+        <div id="ans10" class="answer-box">
+            Answer: "Is 'cm' (centimetre) the SI unit of power of a lens or focal length? What is the SI unit of power of a lens?" (SI unit of power of a lens is Dioptre (D), whereas cm is the unit of focal length.)
+        </div>
+    </div>
+
+    <!-- Q11 (4 in second sheet) -->
+    <div class="question-card">
+        <div class="question-text">
+            4. The power of a lens is -4.0 D. What is the nature of lens?
+        </div>
+        <button class="btn-answer" onclick="toggleAnswer('ans11', this)">Show Answer</button>
+        <div id="ans11" class="answer-box">
+            Answer: Concave lens (diverging lens), because its power is negative.
+        </div>
+    </div>
+
+    <!-- Q12 (5 in second sheet) -->
+    <div class="question-card">
+        <div class="question-text">
+            5. A doctor has prescribed a corrective lens of power +1.5 D. Find the focal length of lens.
+            <div class="options-inline">
+                <span>A) 0.66 m</span>
+                <span>B) 0.66 cm</span>
+                <span>C) 0.77 m</span>
+                <span>D) 0.77 cm</span>
+            </div>
+        </div>
+        <button class="btn-answer" onclick="toggleAnswer('ans12', this)">Show Answer</button>
+        <div id="ans12" class="answer-box">
+            Answer: A) 0.66 m &nbsp;[ f = 1 / P = 1 / (+1.5) = +0.667 m &approx; 0.66 m ]
+        </div>
+    </div>
+
+    <!-- Q13 (6 in second sheet) -->
+    <div class="question-card">
+        <div class="question-text">
+            6. Write lens formula.
+        </div>
+        <button class="btn-answer" onclick="toggleAnswer('ans13', this)">Show Answer</button>
+        <div id="ans13" class="answer-box">
+            Answer: 1/f = 1/v &minus; 1/u &nbsp;(where f = focal length, v = image distance, u = object distance)
+        </div>
+    </div>
+
+    <!-- Q14 (7 in second sheet) -->
+    <div class="question-card">
+        <div class="question-text">
+            7. Write the formula for Magnification.
+        </div>
+        <button class="btn-answer" onclick="toggleAnswer('ans14', this)">Show Answer</button>
+        <div id="ans14" class="answer-box">
+            Answer:<br>
+            &bull; For Spherical Mirrors: m = h' / h = &minus;v / u<br>
+            &bull; For Spherical Lenses: m = h' / h = v / u<br>
+            (where h' = height of image, h = height of object, v = image distance, u = object distance)
+        </div>
+    </div>
+
+    <footer>
+        Practice Material for AP Class 10 (SSC) Students &bull; Mission March 2027<br>
+        Prepared by: C. Rasool Bavaji, S.A.(P.S), ZPHS, Madanapalle
+    </footer>
+</div>
+
+<script>
+    function toggleAnswer(id, btn) {
+        var ansDiv = document.getElementById(id);
+        if (ansDiv.style.display === "block") {
+            ansDiv.style.display = "none";
+            btn.textContent = "Show Answer";
+        } else {
+            ansDiv.style.display = "block";
+            btn.textContent = "Hide Answer";
+        }
+    }
+
+    function toggleAll(show) {
+        var answers = document.querySelectorAll('.answer-box');
+        var buttons = document.querySelectorAll('.btn-answer');
+        answers.forEach(function(ans) {
+            ans.style.display = show ? "block" : "none";
+        });
+        buttons.forEach(function(btn) {
+            btn.textContent = show ? "Hide Answer" : "Show Answer";
+        });
+    }
+</script>
+
+</body>
+</html>
+Analysing
